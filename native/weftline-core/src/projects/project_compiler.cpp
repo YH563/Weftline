@@ -93,10 +93,10 @@ namespace weftline::projects {
         auto model = ir::build_project_model(project, binding.index);
         const bool errors = has_error_diagnostics(diagnostics);
 
-        std::optional<std::shared_ptr<const ir::StoryGraph>> graph;
-        std::optional<std::shared_ptr<const graph::GraphAnalysis>> analysis;
-        std::optional<std::shared_ptr<const graph::GraphProjection>> projection;
-        std::optional<std::shared_ptr<const runtime::RuntimeProjection>> runtime;
+        std::shared_ptr<const ir::StoryGraph> graph;
+        std::shared_ptr<const graph::GraphAnalysis> analysis;
+        std::shared_ptr<const graph::GraphProjection> projection;
+        std::shared_ptr<const runtime::RuntimeProjection> runtime;
 
         // 阶段 5：图/分析/投影。strict 模式有 error 时不产出正式图。
         if (!errors || options.allow_partial) {
@@ -162,7 +162,7 @@ namespace weftline::projects {
         // 有 error 时调用方应保留上一次可用 runtime，避免播放不完整模型。
         if (options.build_runtime && !errors && graph) {
             runtime = std::make_shared<const runtime::RuntimeProjection>(
-                runtime::build_runtime_projection(model, *graph.value()));
+                runtime::build_runtime_projection(model, *graph));
         }
 
         // 阶段 7：.wstory 文本按请求生成；声明来自 .weft，描述从现有 .wstory 继承。

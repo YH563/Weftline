@@ -46,11 +46,11 @@ namespace {
         EXPECT_FALSE(result.has_errors());
         EXPECT_TRUE(result.diagnostics.empty());
         ASSERT_EQ(result.model.chapters.size(), 1u);
-        ASSERT_TRUE(result.graph.has_value());
-        ASSERT_TRUE(result.analysis.has_value());
-        ASSERT_TRUE(result.projection.has_value());
-        EXPECT_EQ(result.graph.value()->modules.size(), 1u);
-        EXPECT_EQ(result.projection.value()->modules.size(), 1u);
+        ASSERT_TRUE(result.graph);
+        ASSERT_TRUE(result.analysis);
+        ASSERT_TRUE(result.projection);
+        EXPECT_EQ(result.graph->modules.size(), 1u);
+        EXPECT_EQ(result.projection->modules.size(), 1u);
     }
 
     TEST(ProjectCompiler, BuildsRuntimeOnlyWhenRequested)
@@ -67,10 +67,10 @@ namespace {
         const auto result = weftline::projects::compile(snapshot, options);
 
         EXPECT_FALSE(result.has_errors());
-        ASSERT_TRUE(result.runtime.has_value());
-        ASSERT_EQ(result.runtime.value()->modules.size(), 1u);
-        EXPECT_EQ(result.runtime.value()->modules[0].id, u"A");
-        EXPECT_FALSE(result.projection.has_value());
+        ASSERT_TRUE(result.runtime);
+        ASSERT_EQ(result.runtime->modules.size(), 1u);
+        EXPECT_EQ(result.runtime->modules[0].id, u"A");
+        EXPECT_FALSE(result.projection);
     }
 
     TEST(ProjectCompiler, UsesExplicitWStoryEntry)
@@ -94,15 +94,15 @@ namespace {
         const auto result = weftline::projects::compile(snapshot, options);
 
         EXPECT_FALSE(result.has_errors());
-        ASSERT_TRUE(result.graph.has_value());
-        ASSERT_TRUE(result.graph.value()->entry.has_value());
-        EXPECT_EQ(*result.graph.value()->entry, u"B");
-        ASSERT_TRUE(result.projection.has_value());
-        ASSERT_TRUE(result.projection.value()->entry_module_id.has_value());
-        EXPECT_EQ(*result.projection.value()->entry_module_id, u"B");
-        ASSERT_TRUE(result.runtime.has_value());
-        ASSERT_TRUE(result.runtime.value()->entry.has_value());
-        EXPECT_EQ(*result.runtime.value()->entry, u"B");
+        ASSERT_TRUE(result.graph);
+        ASSERT_TRUE(result.graph->entry.has_value());
+        EXPECT_EQ(*result.graph->entry, u"B");
+        ASSERT_TRUE(result.projection);
+        ASSERT_TRUE(result.projection->entry_module_id.has_value());
+        EXPECT_EQ(*result.projection->entry_module_id, u"B");
+        ASSERT_TRUE(result.runtime);
+        ASSERT_TRUE(result.runtime->entry.has_value());
+        EXPECT_EQ(*result.runtime->entry, u"B");
     }
 
     TEST(ProjectCompiler, OmitsRuntimeWhenNotRequested)
@@ -115,7 +115,7 @@ namespace {
         const auto result = weftline::projects::compile(snapshot);
 
         EXPECT_FALSE(result.has_errors());
-        EXPECT_FALSE(result.runtime.has_value());
+        EXPECT_FALSE(result.runtime);
     }
 
     TEST(ProjectCompiler, StrictModeDropsGraphOnErrors)
@@ -130,10 +130,10 @@ namespace {
         const auto strict = weftline::projects::compile(snapshot, options);
 
         EXPECT_TRUE(strict.has_errors());
-        EXPECT_FALSE(strict.graph.has_value());
-        EXPECT_FALSE(strict.analysis.has_value());
-        EXPECT_FALSE(strict.projection.has_value());
-        EXPECT_FALSE(strict.runtime.has_value());
+        EXPECT_FALSE(strict.graph);
+        EXPECT_FALSE(strict.analysis);
+        EXPECT_FALSE(strict.projection);
+        EXPECT_FALSE(strict.runtime);
     }
 
     TEST(ProjectCompiler, PartialErrorsDropRuntime)
@@ -149,8 +149,8 @@ namespace {
         const auto partial = weftline::projects::compile(snapshot, options);
 
         EXPECT_TRUE(partial.has_errors());
-        ASSERT_TRUE(partial.graph.has_value());
-        EXPECT_FALSE(partial.runtime.has_value());
+        ASSERT_TRUE(partial.graph);
+        EXPECT_FALSE(partial.runtime);
     }
 
     TEST(ProjectCompiler, PartialModeKeepsGraphOnErrors)
@@ -167,9 +167,9 @@ namespace {
 
         EXPECT_TRUE(partial.has_errors());
         EXPECT_FALSE(partial.diagnostics.empty());
-        ASSERT_TRUE(partial.graph.has_value());
-        ASSERT_TRUE(partial.analysis.has_value());
-        ASSERT_TRUE(partial.projection.has_value());
+        ASSERT_TRUE(partial.graph);
+        ASSERT_TRUE(partial.analysis);
+        ASSERT_TRUE(partial.projection);
     }
 
     TEST(ProjectCompiler, ReusesParsedAstWhenTextIsUnchanged)
@@ -285,10 +285,10 @@ namespace {
         weftline::projects::CompilationCache cache;
 
         const auto first = weftline::projects::compile(snapshot, options, &cache);
-        ASSERT_TRUE(first.graph.has_value());
-        ASSERT_TRUE(first.projection.has_value());
-        const auto first_graph = first.graph.value();
-        const auto first_projection = first.projection.value();
+        ASSERT_TRUE(first.graph);
+        ASSERT_TRUE(first.projection);
+        const auto first_graph = first.graph;
+        const auto first_projection = first.projection;
 
         snapshot.documents["story.wstory"] = R"(@project 测试
     @chapters
@@ -296,10 +296,10 @@ namespace {
 )";
 
         const auto second = weftline::projects::compile(snapshot, options, &cache);
-        ASSERT_TRUE(second.graph.has_value());
-        ASSERT_TRUE(second.projection.has_value());
-        EXPECT_EQ(second.graph.value().get(), first_graph.get());
-        EXPECT_EQ(second.projection.value().get(), first_projection.get());
+        ASSERT_TRUE(second.graph);
+        ASSERT_TRUE(second.projection);
+        EXPECT_EQ(second.graph.get(), first_graph.get());
+        EXPECT_EQ(second.projection.get(), first_projection.get());
         ASSERT_EQ(second.model.chapters.size(), 1u);
         ASSERT_TRUE(second.model.chapters[0].description.has_value());
         EXPECT_EQ(*second.model.chapters[0].description, u"新描述。");
@@ -314,17 +314,17 @@ namespace {
         weftline::projects::CompilationCache cache;
 
         const auto first = weftline::projects::compile(snapshot, {}, &cache);
-        ASSERT_TRUE(first.graph.has_value());
-        ASSERT_FALSE(first.projection.has_value());
-        const auto first_graph = first.graph.value();
+        ASSERT_TRUE(first.graph);
+        ASSERT_FALSE(first.projection);
+        const auto first_graph = first.graph;
 
         CompilationOptions options;
         options.build_projection = true;
         const auto second = weftline::projects::compile(snapshot, options, &cache);
 
-        ASSERT_TRUE(second.graph.has_value());
-        ASSERT_TRUE(second.projection.has_value());
-        EXPECT_EQ(second.graph.value().get(), first_graph.get());
+        ASSERT_TRUE(second.graph);
+        ASSERT_TRUE(second.projection);
+        EXPECT_EQ(second.graph.get(), first_graph.get());
     }
 
     TEST(ProjectCompiler, InvalidatesGraphWhenWeftChanges)
@@ -336,8 +336,8 @@ namespace {
         weftline::projects::CompilationCache cache;
 
         const auto first = weftline::projects::compile(snapshot, {}, &cache);
-        ASSERT_TRUE(first.graph.has_value());
-        const auto first_graph = first.graph.value();
+        ASSERT_TRUE(first.graph);
+        const auto first_graph = first.graph;
 
         auto changed = snapshot;
         changed.documents["chapter.weft"] = R"(@title 第一章
@@ -347,8 +347,8 @@ namespace {
 )";
 
         const auto second = weftline::projects::compile(changed, {}, &cache);
-        ASSERT_TRUE(second.graph.has_value());
-        EXPECT_NE(second.graph.value().get(), first_graph.get());
+        ASSERT_TRUE(second.graph);
+        EXPECT_NE(second.graph.get(), first_graph.get());
     }
 
 } // namespace

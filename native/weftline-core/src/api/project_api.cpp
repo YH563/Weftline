@@ -222,19 +222,19 @@ namespace {
         if ((flags & WEFT_COMPILE_PROJECTION) != 0) {
             if (result.graph) {
                 writer.key("graph").raw(
-                    weftline::serialization::story_graph_to_json(*result.graph.value()));
+                    weftline::serialization::story_graph_to_json(*result.graph));
             }
 
             if (result.projection) {
                 writer.key("projection").raw(
-                    weftline::serialization::graph_projection_to_json(*result.projection.value()));
+                    weftline::serialization::graph_projection_to_json(*result.projection));
             }
         }
 
         // runtime 只在显式请求且无 error 时出现；调用方保留上一次可用载荷。
         if (result.runtime) {
             writer.key("runtime").raw(
-                weftline::serialization::runtime_projection_to_json(*result.runtime.value()));
+                weftline::serialization::runtime_projection_to_json(*result.runtime));
         }
 
         writer.end_object();

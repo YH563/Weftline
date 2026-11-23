@@ -38,10 +38,10 @@ namespace weftline::projects {
         ProjectIndex index;
         ir::ProjectModel model;
         std::vector<ProjectDiagnostic> diagnostics;
-        std::optional<std::shared_ptr<const ir::StoryGraph>> graph;
-        std::optional<std::shared_ptr<const graph::GraphAnalysis>> analysis;
-        std::optional<std::shared_ptr<const graph::GraphProjection>> projection;
-        std::optional<std::shared_ptr<const runtime::RuntimeProjection>> runtime;
+        std::shared_ptr<const ir::StoryGraph> graph;
+        std::shared_ptr<const graph::GraphAnalysis> analysis;
+        std::shared_ptr<const graph::GraphProjection> projection;
+        std::shared_ptr<const runtime::RuntimeProjection> runtime;
         std::optional<std::u16string> wstory;
 
         /// @brief 是否存在 error 级别的诊断。
