@@ -16,14 +16,6 @@ sealed class Program
     {
         AppLog.Initialize();
 
-        var previewShotIndex = Array.IndexOf(args, "--preview-shot");
-        if (previewShotIndex >= 0)
-        {
-            var outPath = GetOutputPath(args, previewShotIndex, "weftline-player.png");
-            ShotRunner.CapturePreview(outPath, args);
-            return;
-        }
-
         var shotIndex = Array.IndexOf(args, "--shot");
         if (shotIndex >= 0)
         {

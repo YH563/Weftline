@@ -100,7 +100,6 @@ Benchmarks cover single-file parsing, project compilation, and editor text snaps
 ./preview.sh --dark
 ./preview.sh --problems
 ./preview.sh --preview-panel
-./preview.sh --player --advance 5
 ```
 
 See `./preview.sh --help` for more options.

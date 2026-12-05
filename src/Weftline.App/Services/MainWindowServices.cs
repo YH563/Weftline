@@ -16,4 +16,5 @@ public sealed record MainWindowServices(
     EditorLanguageService Language,
     ProjectExplorerViewModel Explorer,
     EditorHostViewModel Editor,
-    DocumentSnapshotProvider Snapshots);
+    DocumentSnapshotProvider Snapshots,
+    AppSettingsService Settings);

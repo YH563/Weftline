@@ -256,18 +256,16 @@ Focus: the control consumes `GraphProjection` only; automatic layout and manual 
 
 1. `src/Weftline.Core/Runtime/RuntimeProjection.cs`
 2. `src/Weftline.Core/Runtime/PlayerSession.cs`
-3. `Features/Player/ViewModels/PreviewViewModel.cs`
-4. `Features/Player/ViewModels/PreviewPanelViewModel.cs`
-5. `Features/Player/ViewModels/PreviewImageCache.cs`
-6. `Features/Player/ViewModels/PreviewModuleViewModel.cs`
-7. `Features/Player/ViewModels/PreviewBlockViewModel.cs`
-8. `Features/Player/ViewModels/PreviewLineViewModel.cs`
-9. `Features/Player/ViewModels/PreviewBranchViewModel.cs`
-10. `Features/Player/ViewModels/PreviewChoiceViewModel.cs`
-11. `Features/Player/Views/PreviewWindow.axaml` / `.axaml.cs`
-12. `Features/Player/Views/PreviewPanelView.axaml` / `.axaml.cs`
+3. `Features/Player/ViewModels/PreviewPanelViewModel.cs`
+4. `Features/Player/ViewModels/PreviewImageCache.cs`
+5. `Features/Player/ViewModels/PreviewModuleViewModel.cs`
+6. `Features/Player/ViewModels/PreviewBlockViewModel.cs`
+7. `Features/Player/ViewModels/PreviewLineViewModel.cs`
+8. `Features/Player/ViewModels/PreviewBranchViewModel.cs`
+9. `Features/Player/ViewModels/PreviewChoiceViewModel.cs`
+10. `Features/Player/Views/PreviewPanelView.axaml` / `.axaml.cs`
 
-Focus: `PreviewViewModel` drives the standalone player window; `PreviewPanelViewModel` is the read-only file preview on the right; image loading is restricted to the project folder.
+Focus: `PlayerSession` is the playback state machine reused by the future HTML export; `PreviewPanelViewModel` is the read-only file preview on the right; image loading is restricted to the project folder.
 
 ---
 
@@ -289,17 +287,16 @@ Then read:
 2. `ViewModels/ProjectTreeNodeViewModel.cs`
 3. `ViewModels/StatusBarViewModel.cs`
 4. `ViewModels/DiagnosticItem.cs`
-5. `ViewModels/PreviewRequestedEventArgs.cs`
-6. `Views/MainWindow.axaml` / `.axaml.cs`
-7. `Views/MainMenuView.axaml` / `.axaml.cs`
-8. `Views/ProjectExplorerView.axaml` / `.axaml.cs`
-9. `Views/StatusBarView.axaml` / `.axaml.cs`
-10. `Views/GraphPreviewWindow.axaml` / `.axaml.cs`
-11. `Views/MessageWindow.axaml` / `.axaml.cs`
-12. `Views/TextPromptWindow.axaml` / `.axaml.cs`
-13. `Controls/MenuAutoCloseBehavior.cs`
-14. `Controls/RoundedImage.cs`
-15. `Assets/Icons.axaml`
+5. `Views/MainWindow.axaml` / `.axaml.cs`
+6. `Views/MainMenuView.axaml` / `.axaml.cs`
+7. `Views/ProjectExplorerView.axaml` / `.axaml.cs`
+8. `Views/StatusBarView.axaml` / `.axaml.cs`
+9. `Views/GraphPreviewWindow.axaml` / `.axaml.cs`
+10. `Views/MessageWindow.axaml` / `.axaml.cs`
+11. `Views/TextPromptWindow.axaml` / `.axaml.cs`
+12. `Controls/MenuAutoCloseBehavior.cs`
+13. `Controls/RoundedImage.cs`
+14. `Assets/Icons.axaml`
 
 Focus: App only does views, bindings, and interaction; business state lives in ViewModels and Core.
 

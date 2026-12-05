@@ -4,7 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 namespace Weftline.App.Features.Player.ViewModels;
 
 /// <summary>
-/// 预览窗口中的一个选项。
+/// 预览面板中的一个选项。
 /// </summary>
 public sealed class PreviewChoiceViewModel
 {

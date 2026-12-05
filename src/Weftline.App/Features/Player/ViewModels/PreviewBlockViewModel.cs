@@ -4,7 +4,7 @@ using Weftline.Core.Runtime;
 namespace Weftline.App.Features.Player.ViewModels;
 
 /// <summary>
-/// 预览窗口中的一块正文：旁白、对话或图片。
+/// 预览面板中的一块正文：旁白、对话或图片。
 /// </summary>
 public sealed class PreviewBlockViewModel
 {

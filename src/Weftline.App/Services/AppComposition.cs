@@ -12,11 +12,15 @@ namespace Weftline.App.Services;
 public static class AppComposition
 {
     /// <summary>组装主窗口及其全部依赖。</summary>
-    public static MainWindowViewModel CreateMainWindow(IDialogService dialogs)
-        => new(CreateServices(dialogs));
+    public static MainWindowViewModel CreateMainWindow(
+        IDialogService dialogs,
+        bool restoreSession = true)
+        => new(CreateServices(dialogs, CreateSettings(restoreSession)));
 
     /// <summary>组装主窗口依赖；测试可复用其中的默认实现。</summary>
-    public static MainWindowServices CreateServices(IDialogService dialogs)
+    public static MainWindowServices CreateServices(
+        IDialogService dialogs,
+        AppSettingsService settings)
     {
         var language = new EditorLanguageService(new NativeWeftSyntaxParser());
         var editor = new EditorHostViewModel(
@@ -25,6 +29,7 @@ public static class AppComposition
             new EditorThemeSource(),
             language);
         var snapshots = new DocumentSnapshotProvider(editor);
+        var startFolder = settings.ResolveStartupFolder(Environment.CurrentDirectory);
 
         return new MainWindowServices(
             dialogs,
@@ -34,8 +39,12 @@ public static class AppComposition
             new ProjectLayoutStore(),
             new FileDocumentSaver(),
             language,
-            new ProjectExplorerViewModel(dialogs),
+            new ProjectExplorerViewModel(startFolder, dialogs),
             editor,
-            snapshots);
+            snapshots,
+            settings);
     }
+
+    private static AppSettingsService CreateSettings(bool restoreSession)
+        => new(restoreSession ? new AppSettingsStore() : null);
 }

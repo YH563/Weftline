@@ -327,7 +327,7 @@ public partial class WeftEditorView : UserControl
         TextEditor.TextArea.TextView.CurrentLineBorder = new Pen(theme.CurrentLineBorder, 1);
         TextEditor.TextArea.SelectionBrush = theme.SelectionBackground;
         TextEditor.TextArea.SelectionForeground = theme.SelectionForeground;
-        TextEditor.TextArea.SelectionBorder = new Pen(theme.SelectionBorder, 1);
+        TextEditor.TextArea.SelectionBorder = null;
 
         _lineNumberMargin?.ApplyTheme(theme);
 

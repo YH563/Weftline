@@ -66,21 +66,33 @@
                                                         <TextBlock IsVisible="{Binding IsNarration}"
                                                                    Text="{Binding Text}"
                                                                    TextWrapping="Wrap"
-                                                                   Margin="24,4,24,4"
-                                                                   FontSize="14"
-                                                                   LineHeight="24"
-                                                                   Foreground="{DynamicResource TextPrimary}" />
+                                                                   Margin="24,5,24,5"
+                                                                   FontSize="13"
+                                                                   LineHeight="23"
+                                                                   Foreground="{DynamicResource TextSecondary}" />
 
-                                                        <TextBlock IsVisible="{Binding IsDialogue}"
-                                                                   TextWrapping="Wrap"
-                                                                   Margin="24,6"
-                                                                   FontSize="14"
-                                                                   LineHeight="24"
-                                                                   Foreground="{DynamicResource TextPrimary}">
-                                                            <Run Text="{Binding Speaker}" FontWeight="Bold" />
-                                                            <Run Text="：" />
-                                                            <Run Text="{Binding Text}" />
-                                                        </TextBlock>
+                                                        <Grid IsVisible="{Binding IsDialogue}"
+                                                              ColumnDefinitions="Auto,*"
+                                                              Margin="24,6">
+                                                            <TextBlock Grid.Column="0"
+                                                                       Text="•"
+                                                                       VerticalAlignment="Top"
+                                                                       Margin="0,0,6,0"
+                                                                       FontSize="14"
+                                                                       LineHeight="24"
+                                                                       Foreground="{DynamicResource TextMuted}" />
+                                                            <TextBlock Grid.Column="1"
+                                                                       TextWrapping="Wrap"
+                                                                       FontSize="14"
+                                                                       LineHeight="24"
+                                                                       Foreground="{DynamicResource TextPrimary}">
+                                                                <Run Text="{Binding Speaker}"
+                                                                     FontWeight="Bold" />
+                                                                <Run Text="「" />
+                                                                <Run Text="{Binding Text}" />
+                                                                <Run Text="」" />
+                                                            </TextBlock>
+                                                        </Grid>
 
                                                         <Panel IsVisible="{Binding IsImage}"
                                                                MaxWidth="300"
@@ -114,11 +126,20 @@
                                                     HorizontalAlignment="Center"
                                                     Background="{DynamicResource Border}"
                                                     Margin="0,2,0,2" />
-                                            <TextBlock Text="{Binding ChoicePrompt}"
-                                                       Margin="24,0,0,0"
-                                                       FontSize="14"
-                                                       FontWeight="Bold"
-                                                       Foreground="{DynamicResource TextPrimary}" />
+                                            <Grid ColumnDefinitions="Auto,*"
+                                                  Margin="24,0,0,0">
+                                                <TextBlock Text="•"
+                                                           VerticalAlignment="Top"
+                                                           Margin="0,0,6,0"
+                                                           FontSize="14"
+                                                           LineHeight="22"
+                                                           Foreground="{DynamicResource TextMuted}" />
+                                                <TextBlock Grid.Column="1"
+                                                           Text="{Binding ChoicePrompt}"
+                                                           FontSize="14"
+                                                           FontWeight="Bold"
+                                                           Foreground="{DynamicResource TextPrimary}" />
+                                            </Grid>
                                             <ItemsControl ItemsSource="{Binding Choices}">
                                                 <ItemsControl.ItemTemplate>
                                                     <DataTemplate x:DataType="vm:PreviewBranchViewModel">

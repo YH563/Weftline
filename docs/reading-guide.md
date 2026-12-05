@@ -256,18 +256,16 @@ flags：`PARTIAL` / `PROJECTION` / `RUNTIME` / `WSTORY`。诊断和符号始终�
 
 1. `src/Weftline.Core/Runtime/RuntimeProjection.cs`
 2. `src/Weftline.Core/Runtime/PlayerSession.cs`
-3. `Features/Player/ViewModels/PreviewViewModel.cs`
-4. `Features/Player/ViewModels/PreviewPanelViewModel.cs`
-5. `Features/Player/ViewModels/PreviewImageCache.cs`
-6. `Features/Player/ViewModels/PreviewModuleViewModel.cs`
-7. `Features/Player/ViewModels/PreviewBlockViewModel.cs`
-8. `Features/Player/ViewModels/PreviewLineViewModel.cs`
-9. `Features/Player/ViewModels/PreviewBranchViewModel.cs`
-10. `Features/Player/ViewModels/PreviewChoiceViewModel.cs`
-11. `Features/Player/Views/PreviewWindow.axaml` / `.axaml.cs`
-12. `Features/Player/Views/PreviewPanelView.axaml` / `.axaml.cs`
+3. `Features/Player/ViewModels/PreviewPanelViewModel.cs`
+4. `Features/Player/ViewModels/PreviewImageCache.cs`
+5. `Features/Player/ViewModels/PreviewModuleViewModel.cs`
+6. `Features/Player/ViewModels/PreviewBlockViewModel.cs`
+7. `Features/Player/ViewModels/PreviewLineViewModel.cs`
+8. `Features/Player/ViewModels/PreviewBranchViewModel.cs`
+9. `Features/Player/ViewModels/PreviewChoiceViewModel.cs`
+10. `Features/Player/Views/PreviewPanelView.axaml` / `.axaml.cs`
 
-重点：`PreviewViewModel` 是独立窗口状态机；`PreviewPanelViewModel` 是右侧只读文件预览；图片缓存只允许项目目录。
+重点：`PlayerSession` 是播放状态机，后续由 HTML 导出复用；`PreviewPanelViewModel` 是右侧只读文件预览；图片缓存只允许项目目录。
 
 ---
 
@@ -289,17 +287,16 @@ flags：`PARTIAL` / `PROJECTION` / `RUNTIME` / `WSTORY`。诊断和符号始终�
 2. `ViewModels/ProjectTreeNodeViewModel.cs`
 3. `ViewModels/StatusBarViewModel.cs`
 4. `ViewModels/DiagnosticItem.cs`
-5. `ViewModels/PreviewRequestedEventArgs.cs`
-6. `Views/MainWindow.axaml` / `.axaml.cs`
-7. `Views/MainMenuView.axaml` / `.axaml.cs`
-8. `Views/ProjectExplorerView.axaml` / `.axaml.cs`
-9. `Views/StatusBarView.axaml` / `.axaml.cs`
-10. `Views/GraphPreviewWindow.axaml` / `.axaml.cs`
-11. `Views/MessageWindow.axaml` / `.axaml.cs`
-12. `Views/TextPromptWindow.axaml` / `.axaml.cs`
-13. `Controls/MenuAutoCloseBehavior.cs`
-14. `Controls/RoundedImage.cs`
-15. `Assets/Icons.axaml`
+5. `Views/MainWindow.axaml` / `.axaml.cs`
+6. `Views/MainMenuView.axaml` / `.axaml.cs`
+7. `Views/ProjectExplorerView.axaml` / `.axaml.cs`
+8. `Views/StatusBarView.axaml` / `.axaml.cs`
+9. `Views/GraphPreviewWindow.axaml` / `.axaml.cs`
+10. `Views/MessageWindow.axaml` / `.axaml.cs`
+11. `Views/TextPromptWindow.axaml` / `.axaml.cs`
+12. `Controls/MenuAutoCloseBehavior.cs`
+13. `Controls/RoundedImage.cs`
+14. `Assets/Icons.axaml`
 
 重点：App 只做视图、绑定和交互；业务状态在 ViewModel / Core。
 

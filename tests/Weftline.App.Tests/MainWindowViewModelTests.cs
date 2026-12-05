@@ -114,6 +114,18 @@ public sealed class MainWindowViewModelTests
     }
 
     [Fact]
+    public async Task GraphAndPreviewPanelsCanBothBeHidden()
+    {
+        var context = await CreateContextAsync();
+
+        context.ViewModel.IsPreviewVisible = false;
+        context.ViewModel.IsGraphVisible = false;
+
+        Assert.False(context.ViewModel.IsPreviewVisible);
+        Assert.False(context.ViewModel.IsGraphVisible);
+    }
+
+    [Fact]
     public async Task SaveLayoutDelegatesToLayoutStore()
     {
         var context = await CreateContextAsync();
@@ -240,7 +252,8 @@ public sealed class MainWindowViewModelTests
             language,
             new ProjectExplorerViewModel(folder, dialogs),
             editor,
-            new DocumentSnapshotProvider(editor));
+            new DocumentSnapshotProvider(editor),
+            new AppSettingsService());
 
         var viewModel = new MainWindowViewModel(services);
         await viewModel.LoadProjectForPreviewAsync(folder, "a.weft");

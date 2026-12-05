@@ -77,6 +77,7 @@ public partial class MainWindowViewModel
         _snapshots.Clear();
         Explorer.Load(folder);
         _projectFolder = folder;
+        _settings.RecordProjectOpened(folder);
         StartWatching(folder);
         _lastGoodProjection = null;
         _lastRuntime = null;

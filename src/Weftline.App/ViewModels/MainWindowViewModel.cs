@@ -30,6 +30,7 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
     private readonly IProjectLayoutStore _layoutStore;
     private readonly IDocumentSaver _documentSaver;
     private readonly DocumentSnapshotProvider _snapshots;
+    private readonly AppSettingsService _settings;
     private readonly DispatcherTimer _statusContextTimer;
     private readonly DispatcherTimer _statusCaretTimer;
     private EditorDocumentViewModel? _observedDocument;
@@ -41,6 +42,7 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
     private string? _lastGraphSignature;
     private string? _projectFolder;
     private ProjectFolderWatcher? _projectWatcher;
+    private bool _uiReady;
     private bool _disposed;
 
     public MainWindowViewModel(MainWindowServices services)
@@ -50,6 +52,7 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
         _layoutStore = services.Layouts;
         _documentSaver = services.Documents;
         _snapshots = services.Snapshots;
+        _settings = services.Settings;
         _editorLanguageService = services.Language;
 
         _statusContextTimer = new DispatcherTimer
@@ -69,6 +72,8 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
         Status = new StatusBarViewModel();
         Graph = new GraphViewModel();
         Preview = new PreviewPanelViewModel(NavigateToSource);
+
+        ApplyPaneSettings();
 
         _analysisScheduler.Started += OnAnalysisStarted;
         _analysisScheduler.Completed += OnAnalysisCompleted;
@@ -101,6 +106,7 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
         Status.UpdateDocument(Editor.SelectedDocument);
 
         _projectFolder = Explorer.RootPath;
+        _uiReady = true;
         StartWatching(_projectFolder);
         UpdatePreviewFile();
         _ = CompileNowAsync();
@@ -120,6 +126,31 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
 
     public bool HasDiagnostics => Diagnostics.Count > 0;
 
+    public WindowStateDocument? SavedWindowState => _settings.Settings.Window;
+
+    public void SaveWindowState(WindowStateDocument state) => _settings.UpdateWindow(state);
+
+    private void ApplyPaneSettings()
+    {
+        var panes = _settings.Settings.Panes;
+
+        IsGraphVisible = panes.IsGraphVisible;
+        IsPreviewVisible = panes.IsPreviewVisible;
+        IsProblemsVisible = panes.IsProblemsVisible;
+    }
+
+    private void PersistPaneSettings()
+    {
+        if (!_uiReady)
+        {
+            return;
+        }
+
+        _settings.UpdatePanes(IsGraphVisible, IsPreviewVisible, IsProblemsVisible);
+    }
+
+    partial void OnIsProblemsVisibleChanged(bool value) => PersistPaneSettings();
+
     [ObservableProperty]
     private bool _isGraphVisible = true;
 
@@ -135,6 +166,4 @@ public partial class MainWindowViewModel : ObservableObject, IDisposable
     public event EventHandler? ProjectOpened;
 
     public event EventHandler? LayoutSaveRequested;
-
-    public event EventHandler<PreviewRequestedEventArgs>? PreviewRequested;
 }

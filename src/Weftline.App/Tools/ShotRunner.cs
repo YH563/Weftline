@@ -6,13 +6,9 @@ using Avalonia.Styling;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Weftline.App.Features.Graph.Controls;
-using Weftline.App.Features.Player.ViewModels;
-using Weftline.App.Features.Player.Views;
 using Weftline.App.Services;
 using Weftline.App.ViewModels;
 using Weftline.App.Views;
-using Weftline.Core.Runtime;
-using Weftline.Native;
 
 namespace Weftline.App.Tools;
 
@@ -24,7 +20,9 @@ internal static class ShotRunner
         var dark = ApplyTheme(args);
         ThemeService.Initialize();
 
-        var viewModel = AppComposition.CreateMainWindow(new DialogService());
+        var viewModel = AppComposition.CreateMainWindow(
+            new DialogService(),
+            restoreSession: false);
         var window = new MainWindow
         {
             DataContext = viewModel,
@@ -51,6 +49,19 @@ internal static class ShotRunner
 
         if (HasFlag(args, "--preview-panel"))
         {
+            viewModel.IsPreviewVisible = true;
+            PumpUntilComplete(viewModel.EnsurePreviewAsync());
+        }
+
+        if (HasFlag(args, "--no-panels"))
+        {
+            viewModel.IsPreviewVisible = false;
+            viewModel.IsGraphVisible = false;
+        }
+
+        if (HasFlag(args, "--preview-only"))
+        {
+            viewModel.IsGraphVisible = false;
             viewModel.IsPreviewVisible = true;
             PumpUntilComplete(viewModel.EnsurePreviewAsync());
         }
@@ -112,62 +123,6 @@ internal static class ShotRunner
         }
     }
 
-    public static void CapturePreview(string outPath, string[] args)
-    {
-        InitializeHeadless();
-        var dark = ApplyTheme(args);
-        ThemeService.Initialize();
-
-        var project = GetOption(args, "--project")
-            ?? Path.Combine(Directory.GetCurrentDirectory(), "samples");
-        var start = GetOption(args, "--start");
-
-        if (!TryCompileRuntime(project, out var runtime))
-        {
-            Environment.Exit(1);
-            return;
-        }
-
-        var viewModel = new PreviewViewModel(runtime, project, start)
-        {
-            IsDebugVisible = HasFlag(args, "--debug"),
-        };
-
-        var window = new PreviewWindow
-        {
-            DataContext = viewModel,
-        };
-
-        window.Show();
-        Dispatcher.UIThread.RunJobs();
-
-        if (int.TryParse(GetOption(args, "--advance"), out var steps))
-        {
-            for (var index = 0; index < steps; index++)
-            {
-                viewModel.Advance();
-                Dispatcher.UIThread.RunJobs();
-            }
-        }
-
-        if (HasFlag(args, "--combo"))
-        {
-            var combo = window.GetVisualDescendants().OfType<ComboBox>().FirstOrDefault();
-            if (combo is not null)
-            {
-                combo.IsDropDownOpen = true;
-            }
-        }
-
-        var captured = TrySaveFrame(window, outPath, dark, "截图失败：预览窗口未完成渲染");
-        viewModel.Dispose();
-
-        if (!captured)
-        {
-            Environment.Exit(1);
-        }
-    }
-
     private static void InitializeHeadless()
         => AppBuilder.Configure<App>()
             .UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
@@ -186,26 +141,6 @@ internal static class ShotRunner
         }
 
         return dark;
-    }
-
-    private static bool TryCompileRuntime(string project, out RuntimeProjection runtime)
-    {
-        try
-        {
-            using var client = new NativeWeftlineClient();
-            client.LoadFolder(
-                project,
-                new Dictionary<string, string>(StringComparer.Ordinal),
-                reloadFromDisk: true);
-            runtime = client.CompileRuntime();
-            return true;
-        }
-        catch (Exception exception)
-        {
-            Console.Error.WriteLine($"预览截图失败：{exception.Message}");
-            runtime = null!;
-            return false;
-        }
     }
 
     private static bool TrySaveFrame(

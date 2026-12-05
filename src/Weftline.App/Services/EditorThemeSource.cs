@@ -36,6 +36,5 @@ public sealed class EditorThemeSource : IEditorThemeSource
             palette.GraphAccent,
             new SolidColorBrush(Color.Parse(palette.IsDark ? "#2D4A73" : "#D6E4FF")),
             new SolidColorBrush(Color.Parse(palette.IsDark ? "#F1F5FB" : "#1F2937")),
-            new SolidColorBrush(Color.Parse(palette.IsDark ? "#4F78B8" : "#A8C7FA")),
             new SolidColorBrush(Color.Parse(palette.IsDark ? "#343C48" : "#D8DCE3")));
 }

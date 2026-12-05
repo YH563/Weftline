@@ -4,7 +4,7 @@ namespace Weftline.App.Features.Player.ViewModels;
 
 /// <summary>
 /// 预览图片缓存：按脚本里的相对路径缓存 Bitmap，切换项目或释放时统一清理。
-/// 预览窗口与右侧预览面板共用这一份实现，避免两处各写一套加载/清理逻辑。
+/// 预览面板的图片加载与清理实现。
 /// </summary>
 internal sealed class PreviewImageCache : IDisposable
 {

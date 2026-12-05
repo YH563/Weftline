@@ -100,7 +100,6 @@ dotnet run --project bench/Weftline.Benchmarks -c Release
 ./preview.sh --dark
 ./preview.sh --problems
 ./preview.sh --preview-panel
-./preview.sh --player --advance 5
 ```
 
 更多参数见 `./preview.sh --help`。

@@ -15,7 +15,6 @@ public sealed record EditorTheme(
     IBrush DiagnosticInfo,
     IBrush SelectionBackground,
     IBrush SelectionForeground,
-    IBrush SelectionBorder,
     IBrush Separator)
 {
     public static EditorTheme Default { get; } = new(
@@ -31,7 +30,6 @@ public sealed record EditorTheme(
         Brush("#2563EB"),
         Brush("#D6E4FF"),
         Brush("#1F2937"),
-        Brush("#A8C7FA"),
         Brush("#D8DCE3"));
 
     private static IBrush Brush(string color)

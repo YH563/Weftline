@@ -26,14 +26,17 @@
     <Grid RowDefinitions="Auto,*,Auto,Auto">
         <views:MainMenuView Grid.Row="0" />
 
-        <Grid Grid.Row="1"
+        <Grid x:Name="MainContentGrid"
+              Grid.Row="1"
               Background="{DynamicResource AppBackground}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="280" MinWidth="180" MaxWidth="520" />
                 <ColumnDefinition Width="6" />
                 <ColumnDefinition Width="3*" MinWidth="360" />
                 <ColumnDefinition Width="6" />
-                <ColumnDefinition Width="2.5*" MinWidth="300" MaxWidth="900" />
+                <ColumnDefinition Width="2.5*"
+                                  MinWidth="300"
+                                  MaxWidth="900" />
             </Grid.ColumnDefinitions>
 
             <Border Grid.Column="0"
@@ -57,7 +60,8 @@
                                        DataContext="{Binding Editor}" />
             </Border>
 
-            <GridSplitter Grid.Column="3"
+            <GridSplitter x:Name="RightPaneSplitter"
+                          Grid.Column="3"
                           Width="6"
                           ResizeDirection="Columns"
                           Background="Transparent" />
